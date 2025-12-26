@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="22225" systemVersion="23A344" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="">
+    <!-- Core Data Entities with Native Relationships -->
+    <entity name="CDUser" representedClassName="CDUser" syncable="YES">
+        <attribute name="createdAt" optional="NO" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="email" optional="NO" attributeType="String"/>
+        <attribute name="id" optional="NO" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="name" optional="NO" attributeType="String"/>
+        <relationship name="posts" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="CDPost" inverseName="user" inverseEntity="CDPost"/>
+    </entity>
+    <entity name="CDPost" representedClassName="CDPost" syncable="YES">
+        <attribute name="content" optional="NO" attributeType="String"/>
+        <attribute name="createdAt" optional="NO" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="id" optional="NO" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="title" optional="NO" attributeType="String"/>
+        <relationship name="comments" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="CDComment" inverseName="post" inverseEntity="CDComment"/>
+        <relationship name="user" optional="NO" toMany="NO" minCount="1" maxCount="1" deletionRule="Nullify" destinationEntity="CDUser" inverseName="posts" inverseEntity="CDUser"/>
+    </entity>
+    <entity name="CDComment" representedClassName="CDComment" syncable="YES">
+        <attribute name="createdAt" optional="NO" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="id" optional="NO" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="text" optional="NO" attributeType="String"/>
+        <relationship name="post" optional="NO" toMany="NO" minCount="1" maxCount="1" deletionRule="Nullify" destinationEntity="CDPost" inverseName="comments" inverseEntity="CDPost"/>
+    </entity>
+
+    <!-- Manual Entities without Relationships -->
+    <entity name="ManualUser" representedClassName="ManualUser" syncable="YES">
+        <attribute name="createdAt" optional="NO" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="email" optional="NO" attributeType="String"/>
+        <attribute name="id" optional="NO" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="name" optional="NO" attributeType="String"/>
+    </entity>
+    <entity name="ManualPost" representedClassName="ManualPost" syncable="YES">
+        <attribute name="content" optional="NO" attributeType="String"/>
+        <attribute name="createdAt" optional="NO" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="id" optional="NO" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="title" optional="NO" attributeType="String"/>
+        <attribute name="userID" optional="NO" attributeType="UUID" usesScalarValueType="NO"/>
+    </entity>
+    <entity name="ManualComment" representedClassName="ManualComment" syncable="YES">
+        <attribute name="createdAt" optional="NO" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="id" optional="NO" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="postID" optional="NO" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="text" optional="NO" attributeType="String"/>
+    </entity>
+
+    <!-- Junction Tables for Manual Relationships -->
+    <entity name="UserPostRelationship" representedClassName="UserPostRelationship" syncable="YES">
+        <attribute name="createdAt" optional="NO" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="id" optional="NO" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="postID" optional="NO" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="userID" optional="NO" attributeType="UUID" usesScalarValueType="NO"/>
+    </entity>
+    <entity name="PostCommentRelationship" representedClassName="PostCommentRelationship" syncable="YES">
+        <attribute name="commentID" optional="NO" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="createdAt" optional="NO" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="id" optional="NO" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="postID" optional="NO" attributeType="UUID" usesScalarValueType="NO"/>
+    </entity>
+</model>
